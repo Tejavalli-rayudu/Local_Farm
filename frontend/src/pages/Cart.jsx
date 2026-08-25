@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Cart.css";
 
+const API_URL = "http://localhost:3000";
+
 function Cart() {
   const navigate = useNavigate();
 
@@ -22,11 +24,7 @@ function Cart() {
 
   const updateCart = (items) => {
     setCartItems(items);
-
-    localStorage.setItem(
-      "cart",
-      JSON.stringify(items)
-    );
+    localStorage.setItem("cart", JSON.stringify(items));
   };
 
   const increaseQuantity = (id) => {
@@ -35,13 +33,8 @@ function Cart() {
         return item;
       }
 
-      const currentQuantity = Number(
-        item.cartQuantity || 1
-      );
-
-      const availableStock = Number(
-        item.quantity || 0
-      );
+      const currentQuantity = Number(item.cartQuantity || 1);
+      const availableStock = Number(item.quantity || 0);
 
       if (currentQuantity >= availableStock) {
         alert("You cannot add more than the available stock.");
@@ -64,9 +57,7 @@ function Cart() {
           return item;
         }
 
-        const currentQuantity = Number(
-          item.cartQuantity || 1
-        );
+        const currentQuantity = Number(item.cartQuantity || 1);
 
         return {
           ...item,
@@ -88,12 +79,47 @@ function Cart() {
     updateCart(updatedCart);
   };
 
+  const getProductImage = (item) => {
+    if (item.image) {
+      if (
+        item.image.startsWith("http://") ||
+        item.image.startsWith("https://")
+      ) {
+        return item.image;
+      }
+
+      return `${API_URL}/uploads/${item.image}`;
+    }
+
+    return null;
+  };
+
+  const getProductIcon = (item) => {
+    const category = item.category?.toLowerCase();
+
+    if (category === "fruits") {
+      return "🍎";
+    }
+
+    if (category === "vegetables") {
+      return "🥕";
+    }
+
+    if (category === "dairy") {
+      return "🥛";
+    }
+
+    if (category === "grains") {
+      return "🌾";
+    }
+
+    return "🌱";
+  };
+
   const subtotal = cartItems.reduce(
     (total, item) => {
       const price = Number(item.price || 0);
-      const quantity = Number(
-        item.cartQuantity || 1
-      );
+      const quantity = Number(item.cartQuantity || 1);
 
       return total + price * quantity;
     },
@@ -140,6 +166,7 @@ function Cart() {
     <div className="cart-page">
 
       {/* Header */}
+
       <div className="cart-header">
         <div>
           <span className="cart-label">
@@ -170,9 +197,7 @@ function Cart() {
         <div className="cart-items">
 
           <div className="cart-items-header">
-            <h2>
-              Cart Items
-            </h2>
+            <h2>Cart Items</h2>
 
             <span>
               {cartItems.length}{" "}
@@ -191,32 +216,44 @@ function Cart() {
               item.price || 0
             );
 
+            const image = getProductImage(item);
+
             return (
               <div
                 className="cart-item"
                 key={item.id}
               >
 
-                {/* Product Icon */}
+                {/* Product Image */}
+
                 <div className="cart-product-icon">
-                  {item.icon ||
-                    (item.category?.toLowerCase() ===
-                    "fruits"
-                      ? "🍎"
-                      : item.category?.toLowerCase() ===
-                        "vegetables"
-                      ? "🥕"
-                      : item.category?.toLowerCase() ===
-                        "dairy"
-                      ? "🥛"
-                      : item.category?.toLowerCase() ===
-                        "grains"
-                      ? "🌾"
-                      : "🌱")}
+                  {image ? (
+                    <img
+                      src={image}
+                      alt={item.name}
+                      className="cart-product-image"
+                      onError={(e) => {
+                        e.currentTarget.style.display =
+                          "none";
+
+                        e.currentTarget.parentElement
+                          .classList.add(
+                            "show-product-icon"
+                          );
+                      }}
+                    />
+                  ) : (
+                    <span>
+                      {item.icon ||
+                        getProductIcon(item)}
+                    </span>
+                  )}
                 </div>
 
                 {/* Product Information */}
+
                 <div className="cart-product-info">
+
                   <span className="cart-product-category">
                     {item.category ||
                       "Farm Fresh"}
@@ -242,15 +279,19 @@ function Cart() {
                   >
                     🗑 Remove
                   </button>
+
                 </div>
 
                 {/* Quantity */}
+
                 <div className="quantity-section">
+
                   <span className="quantity-label">
                     Quantity
                   </span>
 
                   <div className="quantity-control">
+
                     <button
                       onClick={() =>
                         decreaseQuantity(item.id)
@@ -272,14 +313,17 @@ function Cart() {
                     >
                       +
                     </button>
+
                   </div>
                 </div>
 
                 {/* Total */}
+
                 <div className="item-total">
                   ₹
                   {(price * quantity).toFixed(2)}
                 </div>
+
               </div>
             );
           })}
@@ -332,7 +376,9 @@ function Cart() {
           <div className="secure-checkout">
             🔒 Secure checkout
           </div>
+
         </div>
+
       </div>
     </div>
   );

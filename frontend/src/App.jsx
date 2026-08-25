@@ -30,7 +30,7 @@ import AdminOrderDetails from "./pages/admin/AdminOrderDetails";
 
 function App() {
   return (
-    <BrowserRouter basename="/Local_Farm">
+    <BrowserRouter>
       <Navbar />
 
       <Routes>

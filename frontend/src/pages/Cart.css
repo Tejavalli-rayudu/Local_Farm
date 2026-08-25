@@ -696,3 +696,21 @@
     padding: 40px 20px;
   }
 }
+
+.cart-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.cart-product-icon {
+  overflow: hidden;
+}
+
+.show-product-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
