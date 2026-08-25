@@ -1,0 +1,616 @@
+/* =========================================================
+   LOCALFARM - MANAGE ORDERS
+   Premium Admin Dashboard Design
+========================================================= */
+
+.admin-orders {
+  min-height: calc(100vh - 70px);
+  padding: 40px 50px 60px;
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(46, 125, 50, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(76, 175, 80, 0.06),
+      transparent 25%
+    ),
+    #f5f8f5;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 30px;
+  gap: 25px;
+}
+
+.orders-header h1 {
+  margin: 0;
+
+  color: #173b22;
+
+  font-size: 34px;
+  font-weight: 800;
+
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.orders-header p {
+  margin: 9px 0 0;
+
+  color: #758078;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ORDER COUNT
+========================================================= */
+
+.order-count {
+  min-width: 110px;
+
+  padding: 13px 19px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f2f8f3
+  );
+
+  color: #28733c;
+
+  border: 1px solid #d7e5d9;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  box-shadow:
+    0 5px 20px rgba(30, 76, 40, 0.07);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   LOAD ORDERS BUTTON
+========================================================= */
+
+.admin-orders > .view-order-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 45px;
+
+  padding: 0 22px;
+
+  margin-bottom: 24px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #3b8248,
+    #236533
+  );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 18px rgba(39, 105, 52, 0.22);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-orders > .view-order-btn:hover {
+  background: linear-gradient(
+    135deg,
+    #449653,
+    #2b753b
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 11px 25px rgba(39, 105, 52, 0.28);
+}
+
+.admin-orders > .view-order-btn:active {
+  transform: translateY(0);
+}
+
+.admin-orders > .view-order-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.orders-error {
+  margin-bottom: 22px;
+
+  padding: 15px 18px;
+
+  background: #fff5f5;
+
+  color: #b42f2f;
+
+  border: 1px solid #f0cccc;
+  border-left: 4px solid #d04444;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-orders {
+  min-height: 280px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  color: #7a857d;
+
+  border: 1px solid #e1e9e2;
+  border-radius: 18px;
+
+  font-size: 15px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 30px rgba(29, 68, 38, 0.06);
+}
+
+
+/* =========================================================
+   ORDERS CARD
+========================================================= */
+
+.orders-card {
+  background: #ffffff;
+
+  border: 1px solid #e0e8e1;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 12px 35px rgba(25, 61, 33, 0.075);
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.orders-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+
+/* Scrollbar */
+
+.orders-table-wrapper::-webkit-scrollbar {
+  height: 7px;
+}
+
+.orders-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f4f1;
+}
+
+.orders-table-wrapper::-webkit-scrollbar-thumb {
+  background: #c1d0c3;
+
+  border-radius: 20px;
+}
+
+.orders-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #9db5a0;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.orders-table {
+  width: 100%;
+
+  min-width: 1100px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.orders-table thead {
+  background:
+    linear-gradient(
+      90deg,
+      #f5f8f5,
+      #f8faf8
+    );
+}
+
+.orders-table th {
+  height: 56px;
+
+  padding: 0 20px;
+
+  text-align: left;
+
+  color: #627067;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.8px;
+
+  border-bottom: 1px solid #dfe7e0;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   TABLE ROW
+========================================================= */
+
+.orders-table tbody tr {
+  background: #ffffff;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.orders-table tbody tr:hover {
+  background: #f9fcf9;
+
+  box-shadow:
+    inset 4px 0 0 #4c9657;
+}
+
+
+/* =========================================================
+   TABLE CELLS
+========================================================= */
+
+.orders-table td {
+  padding: 19px 20px;
+
+  color: #39463d;
+
+  font-size: 14px;
+
+  border-bottom: 1px solid #edf1ed;
+
+  vertical-align: middle;
+}
+
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   ORDER ID
+========================================================= */
+
+.orders-table td:first-child strong {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 10px;
+
+  background: #edf7ef;
+
+  color: #28733c;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   CUSTOMER
+========================================================= */
+
+.orders-table td:nth-child(2) strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #24382a;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.orders-table td:nth-child(2) small {
+  display: block;
+
+  color: #8a948d;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   TOTAL
+========================================================= */
+
+.orders-table td:nth-child(3) {
+  color: #173d25;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ADDRESS
+========================================================= */
+
+.orders-table td:nth-child(4) {
+  max-width: 230px;
+
+  color: #68746c;
+
+  font-size: 13px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   STATUS SELECT
+========================================================= */
+
+.orders-table select {
+  min-width: 130px;
+
+  padding: 9px 12px;
+
+  background: #ffffff;
+
+  color: #34433a;
+
+  border: 1px solid #d5dfd7;
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.orders-table select:hover {
+  border-color: #82a789;
+}
+
+.orders-table select:focus {
+  border-color: #3a7d48;
+
+  box-shadow:
+    0 0 0 3px rgba(58, 125, 72, 0.12);
+}
+
+
+/* =========================================================
+   STATUS OPTION COLORS
+========================================================= */
+
+.orders-table select option {
+  padding: 10px;
+  font-weight: 600;
+}
+
+.orders-table select option[value="Pending"] {
+  color: #9a6b00;
+  background: #fff7df;
+}
+
+.orders-table select option[value="Confirmed"] {
+  color: #2563a6;
+  background: #e8f3ff;
+}
+
+.orders-table select option[value="Processing"] {
+  color: #7044a5;
+  background: #f0eaff;
+}
+
+.orders-table select option[value="Shipped"] {
+  color: #18735d;
+  background: #e5f7f2;
+}
+
+.orders-table select option[value="Delivered"] {
+  color: #28743c;
+  background: #e5f6e8;
+}
+
+.orders-table select option[value="Cancelled"] {
+  color: #b33131;
+  background: #fdeaea;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.orders-table td:nth-child(6) {
+  color: #778179;
+
+  font-size: 13px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   VIEW BUTTON
+========================================================= */
+
+.orders-table .view-order-btn {
+  min-width: 70px;
+
+  padding: 8px 15px;
+
+  background: #eff8f0;
+
+  color: #28673a;
+
+  border: 1px solid #cde1d0;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    all 0.2s ease;
+}
+
+.orders-table .view-order-btn:hover {
+  background: #dceede;
+
+  color: #1f5b30;
+
+  border-color: #b6d3ba;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 12px rgba(39, 104, 53, 0.12);
+}
+
+.orders-table .view-order-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .admin-orders {
+    padding: 35px 25px 50px;
+  }
+
+  .orders-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-orders {
+    padding: 25px 15px 40px;
+  }
+
+  .orders-header {
+    display: block;
+  }
+
+  .orders-header h1 {
+    font-size: 27px;
+  }
+
+  .order-count {
+    width: fit-content;
+    margin-top: 16px;
+  }
+
+  .admin-orders > .view-order-btn {
+    width: 100%;
+  }
+
+  .orders-card {
+    border-radius: 14px;
+  }
+}

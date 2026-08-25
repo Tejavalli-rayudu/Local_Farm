@@ -1,0 +1,282 @@
+/* ================================
+   CUSTOMERS PAGE
+================================ */
+
+.customers-page {
+  min-height: calc(100vh - 70px);
+  background: #f4f7f4;
+  padding: 40px 50px;
+  box-sizing: border-box;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.customers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.customers-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.customers-header p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* ================================
+   SEARCH
+================================ */
+
+.customer-search {
+  width: 300px;
+  height: 45px;
+  padding: 0 16px;
+  box-sizing: border-box;
+
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+
+  outline: none;
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+.customer-search::placeholder {
+  color: #9ca3af;
+}
+
+.customer-search:focus {
+  border-color: #238636;
+  box-shadow: 0 0 0 3px rgba(35, 134, 54, 0.12);
+}
+
+/* ================================
+   CUSTOMER GRID
+================================ */
+
+.customers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* ================================
+   CUSTOMER CARD
+================================ */
+
+.customer-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.customer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   AVATAR
+================================ */
+
+.customer-avatar {
+  min-width: 65px;
+  width: 65px;
+  height: 65px;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+  color: #238636;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+/* ================================
+   CUSTOMER INFORMATION
+================================ */
+
+.customer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-info h2 {
+  margin: 0 0 10px;
+
+  color: #1f2937;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.customer-info p {
+  margin: 7px 0;
+
+  color: #6b7280;
+  font-size: 13px;
+
+  word-break: break-word;
+}
+
+/* ================================
+   CUSTOMER STATS
+================================ */
+
+.customer-stats {
+  display: flex;
+  gap: 35px;
+
+  margin: 18px 0;
+  padding-top: 14px;
+
+  border-top: 1px solid #f0f0f0;
+}
+
+.customer-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-stats strong {
+  color: #238636;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.customer-stats span {
+  margin-top: 3px;
+
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* ================================
+   VIEW DETAILS BUTTON
+================================ */
+
+.customer-btn {
+  width: 100%;
+  padding: 11px 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #238636;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.customer-btn:hover {
+  background: #1a6b2b;
+}
+
+.customer-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 1100px) {
+  .customers-page {
+    padding: 35px 30px;
+  }
+
+  .customers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 750px) {
+  .customers-page {
+    padding: 25px 18px;
+  }
+
+  .customers-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .customers-header h1 {
+    font-size: 27px;
+  }
+
+  .customer-search {
+    width: 100%;
+  }
+
+  .customers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 450px) {
+  .customer-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .customer-avatar {
+    min-width: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .customer-info h2 {
+    font-size: 17px;
+  }
+
+  .customer-stats {
+    gap: 20px;
+  }
+}

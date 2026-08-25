@@ -1,0 +1,150 @@
+/* =========================================
+   LOCAL FARM GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f6f8f5;
+  color: #26352a;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Common page container */
+
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 25px;
+}
+
+/* Page title */
+
+.page-title {
+  margin-bottom: 30px;
+}
+
+.page-title h1 {
+  margin: 0;
+  color: #2e6129;
+  font-size: 32px;
+}
+
+.page-title p {
+  margin-top: 8px;
+  color: #727b74;
+}
+
+/* Cards */
+
+.card {
+  background: white;
+  border: 1px solid #e3e9e3;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* Main buttons */
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background: #3f7d35;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #32652b;
+}
+
+.btn-secondary {
+  background: #e9eee9;
+  color: #405047;
+}
+
+.btn-danger {
+  background: #d94b4b;
+  color: white;
+}
+
+/* Forms */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccd6cd;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #5b9651;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 25px 16px;
+  }
+
+  .page-title h1 {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,1044 @@
+/* =========================================================
+   LOCALFARM - FARMERS PAGE
+   ========================================================= */
+
+.farmers-page {
+  min-height: calc(100vh - 70px);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(76, 175, 80, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(139, 195, 74, 0.08),
+      transparent 30%
+    ),
+    #f5f8f4;
+  padding: 42px 24px 70px;
+  color: #183b20;
+}
+
+.farmers-container {
+  width: min(1250px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.farmers-hero {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 330px;
+  padding: 52px 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #173d20 0%,
+      #245b2c 52%,
+      #36763b 100%
+    );
+
+  box-shadow:
+    0 20px 50px rgba(24, 59, 32, 0.18);
+}
+
+.farmers-hero::before {
+  content: "";
+  position: absolute;
+
+  width: 360px;
+  height: 360px;
+
+  right: -100px;
+  top: -160px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.farmers-hero::after {
+  content: "";
+  position: absolute;
+
+  width: 250px;
+  height: 250px;
+
+  left: 42%;
+  bottom: -190px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 700px;
+}
+
+.farmers-label {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 15px;
+  margin-bottom: 17px;
+
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #d8f5d3;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.hero-content h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+}
+
+.hero-content > p {
+  max-width: 650px;
+
+  margin: 20px 0 26px;
+
+  color: #d8e9da;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   HERO HIGHLIGHTS
+   ========================================================= */
+
+.hero-highlights {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-highlights > div {
+  min-width: 105px;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(8px);
+}
+
+.hero-highlights strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.hero-highlights span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #c9e1ca;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   HERO FARMER
+   ========================================================= */
+
+.hero-farmer {
+  position: relative;
+  z-index: 2;
+
+  width: 300px;
+  height: 260px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-circle {
+  width: 205px;
+  height: 205px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f0f8e9,
+      #d5ebc9
+    );
+
+  font-size: 105px;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.hero-leaf {
+  position: absolute;
+
+  font-size: 38px;
+
+  animation: farmerFloat 4s ease-in-out infinite;
+}
+
+.leaf-one {
+  top: 5px;
+  left: 20px;
+}
+
+.leaf-two {
+  right: 5px;
+  top: 55px;
+
+  animation-delay: 0.7s;
+}
+
+.leaf-three {
+  right: 28px;
+  bottom: 12px;
+
+  animation-delay: 1.2s;
+}
+
+@keyframes farmerFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* =========================================================
+   SEARCH + FILTERS
+   ========================================================= */
+
+.farmers-tools {
+  display: grid;
+
+  grid-template-columns: 1fr 220px 190px;
+
+  gap: 14px;
+
+  margin: 28px 0;
+}
+
+.search-box {
+  min-height: 54px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 17px;
+
+  border: 1px solid #dce6da;
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(35, 76, 42, 0.06);
+
+  transition: 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-color: #4b944f;
+
+  box-shadow:
+    0 0 0 4px rgba(75, 148, 79, 0.1);
+}
+
+.search-box > span {
+  margin-right: 10px;
+
+  font-size: 18px;
+}
+
+.search-box input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #183b20;
+
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #91a091;
+}
+
+.search-box button {
+  width: 28px;
+  height: 28px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #edf3eb;
+
+  color: #537056;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.farmers-tools select {
+  height: 54px;
+
+  padding: 0 15px;
+
+  border: 1px solid #dce6da;
+  border-radius: 15px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #29472f;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px rgba(35, 76, 42, 0.06);
+
+  transition: 0.25s ease;
+}
+
+.farmers-tools select:focus {
+  border-color: #4b944f;
+
+  box-shadow:
+    0 0 0 4px rgba(75, 148, 79, 0.1);
+}
+
+/* =========================================================
+   RESULTS HEADER
+   ========================================================= */
+
+.farmers-results {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin: 35px 0 20px;
+}
+
+.farmers-results h2 {
+  margin: 0;
+
+  color: #183b20;
+
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.farmers-results p {
+  margin: 6px 0 0;
+
+  color: #7b8b7c;
+
+  font-size: 14px;
+}
+
+.farmers-results p strong {
+  color: #3c6d42;
+}
+
+.clear-filters {
+  padding: 9px 16px;
+
+  border: 1px solid #cddbc9;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #3d7242;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.clear-filters:hover {
+  border-color: #4b944f;
+
+  background: #edf7eb;
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   FARMERS GRID
+   ========================================================= */
+
+.farmers-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+/* =========================================================
+   FARMER CARD
+   ========================================================= */
+
+.farmer-card {
+  overflow: hidden;
+
+  border: 1px solid #e1e9df;
+  border-radius: 22px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 30px rgba(35, 76, 42, 0.07);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.farmer-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #c8ddc5;
+
+  box-shadow:
+    0 22px 45px rgba(35, 76, 42, 0.14);
+}
+
+/* =========================================================
+   FARMER IMAGE
+   ========================================================= */
+
+.farmer-image {
+  position: relative;
+
+  height: 215px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #eaf5e5,
+      #d6eacc
+    );
+}
+
+.farmer-image::after {
+  content: "";
+
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  bottom: -110px;
+
+  border-radius: 50%;
+
+  background: rgba(74, 135, 68, 0.1);
+}
+
+.farmer-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.45s ease;
+}
+
+.farmer-card:hover .farmer-image img {
+  transform: scale(1.06);
+}
+
+.farmer-avatar {
+  position: relative;
+  z-index: 2;
+
+  width: 125px;
+  height: 125px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  font-size: 70px;
+
+  box-shadow:
+    0 12px 30px rgba(39, 78, 42, 0.15);
+}
+
+/* =========================================================
+   FAVORITE
+   ========================================================= */
+
+.favorite-btn {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 15px;
+  right: 15px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  color: #527054;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.08);
+
+  transition: 0.25s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.1);
+
+  background: #ffffff;
+}
+
+.favorite-btn.active {
+  background: #fff1f1;
+
+  color: #e34c5c;
+
+  border-color: #ffd4d8;
+}
+
+/* =========================================================
+   VERIFIED TAG
+   ========================================================= */
+
+.verified-tag {
+  position: absolute;
+
+  z-index: 4;
+
+  left: 15px;
+  bottom: 15px;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  background: rgba(24, 59, 32, 0.9);
+
+  color: #e3f6dc;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  backdrop-filter: blur(5px);
+}
+
+/* =========================================================
+   FARMER CONTENT
+   ========================================================= */
+
+.farmer-content {
+  padding: 22px;
+}
+
+.farmer-content h2 {
+  margin: 0;
+
+  color: #183b20;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.farmer-location {
+  margin: 6px 0 0;
+
+  color: #728174;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   RATING
+   ========================================================= */
+
+.farmer-rating {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin: 16px 0;
+}
+
+.farmer-rating span {
+  color: #f2b63f;
+
+  font-size: 18px;
+}
+
+.farmer-rating strong {
+  color: #344b37;
+
+  font-size: 14px;
+}
+
+.farmer-rating small {
+  margin-left: 3px;
+
+  color: #8a978b;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.farmer-description {
+  min-height: 64px;
+
+  margin: 0;
+
+  color: #718074;
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.farmer-info {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.farmer-info > div {
+  padding: 12px;
+
+  border: 1px solid #e5ece3;
+  border-radius: 12px;
+
+  background: #f8fbf7;
+}
+
+.farmer-info span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #89968a;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.farmer-info strong {
+  color: #2f6737;
+
+  font-size: 16px;
+}
+
+/* =========================================================
+   PROFILE BUTTON
+   ========================================================= */
+
+.view-farmer-btn {
+  width: 100%;
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 17px;
+
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2f7438,
+      #438a45
+    );
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 18px rgba(47, 116, 56, 0.18);
+
+  transition: 0.25s ease;
+}
+
+.view-farmer-btn span:last-child {
+  font-size: 20px;
+
+  transition: transform 0.25s ease;
+}
+
+.view-farmer-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 25px rgba(47, 116, 56, 0.27);
+}
+
+.view-farmer-btn:hover span:last-child {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   MESSAGE / EMPTY / ERROR
+   ========================================================= */
+
+.farmers-message {
+  min-height: 330px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px;
+
+  margin-top: 30px;
+
+  border: 1px solid #e1e9df;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  text-align: center;
+
+  box-shadow:
+    0 12px 35px rgba(35, 76, 42, 0.07);
+}
+
+.farmers-message-icon {
+  width: 75px;
+  height: 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 17px;
+
+  border-radius: 50%;
+
+  background: #edf6ea;
+
+  font-size: 34px;
+}
+
+.farmers-message h2 {
+  margin: 0;
+
+  color: #24472a;
+
+  font-size: 23px;
+}
+
+.farmers-message p {
+  max-width: 500px;
+
+  margin: 9px 0 22px;
+
+  color: #7a887b;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.farmers-primary-btn {
+  padding: 12px 22px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #34763b;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.farmers-primary-btn:hover {
+  background: #28632f;
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   LOADING SPINNER
+   ========================================================= */
+
+.farmers-spinner {
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 20px;
+
+  border: 4px solid #dcebd8;
+  border-top-color: #3d8243;
+
+  border-radius: 50%;
+
+  animation: farmersSpin 0.8s linear infinite;
+}
+
+@keyframes farmersSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .farmers-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .farmers-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .hero-farmer {
+    width: 230px;
+  }
+
+  .hero-circle {
+    width: 170px;
+    height: 170px;
+
+    font-size: 80px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .farmers-page {
+    padding: 22px 14px 50px;
+  }
+
+  .farmers-hero {
+    min-height: auto;
+
+    padding: 35px 25px;
+
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .hero-highlights {
+    justify-content: center;
+
+    flex-wrap: wrap;
+  }
+
+  .hero-farmer {
+    height: 190px;
+    width: 100%;
+
+    margin-top: 20px;
+  }
+
+  .hero-circle {
+    width: 145px;
+    height: 145px;
+
+    font-size: 70px;
+  }
+
+  .farmers-tools {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .search-box {
+    grid-column: auto;
+  }
+
+  .farmers-results {
+    align-items: flex-start;
+
+    gap: 15px;
+
+    flex-direction: column;
+  }
+
+  .farmers-results h2 {
+    font-size: 24px;
+  }
+
+  .farmers-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .farmer-image {
+    height: 230px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .farmers-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .farmers-hero {
+    padding: 30px 18px;
+
+    border-radius: 22px;
+  }
+
+  .hero-content h1 {
+    font-size: 31px;
+  }
+
+  .farmers-label {
+    font-size: 10px;
+  }
+
+  .hero-highlights > div {
+    min-width: 85px;
+
+    padding: 10px;
+  }
+
+  .farmer-content {
+    padding: 18px;
+  }
+
+  .farmer-image {
+    height: 210px;
+  }
+}

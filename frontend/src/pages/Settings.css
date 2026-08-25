@@ -1,0 +1,541 @@
+/* =========================================
+   LOCALFARM SETTINGS PAGE
+========================================= */
+
+.settings-page {
+  min-height: calc(100vh - 70px);
+  background:
+    linear-gradient(
+      135deg,
+      #f4f8f4 0%,
+      #eef5ef 50%,
+      #f8faf8 100%
+    );
+  padding: 45px 25px 70px;
+  box-sizing: border-box;
+}
+
+.settings-container {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.settings-label {
+  display: inline-block;
+  color: #2e7d32;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.settings-header h1 {
+  margin: 0;
+  color: #17351d;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.settings-header p {
+  margin: 9px 0 0;
+  color: #6b756d;
+  font-size: 15px;
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.profile-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #2e7d32,
+    #66bb6a
+  );
+
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+
+  box-shadow:
+    0 12px 28px rgba(46, 125, 50, 0.25);
+}
+
+/* =========================================
+   MAIN CARDS
+========================================= */
+
+.settings-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e1e9e2;
+  border-radius: 22px;
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  box-shadow:
+    0 10px 30px rgba(29, 55, 34, 0.08);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 25px 28px;
+
+  border-bottom: 1px solid #edf1ed;
+}
+
+.settings-card-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #edf7ee;
+
+  font-size: 22px;
+}
+
+.settings-card-header h2 {
+  margin: 0;
+  color: #203d26;
+  font-size: 20px;
+}
+
+.settings-card-header p {
+  margin: 5px 0 0;
+  color: #7a847c;
+  font-size: 13px;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.settings-form {
+  padding: 30px 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  color: #34463a;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  border: 1px solid #d9e2da;
+  border-radius: 11px;
+
+  background: #fbfdfb;
+
+  color: #25352a;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #4caf50;
+  background: white;
+
+  box-shadow:
+    0 0 0 4px rgba(76, 175, 80, 0.10);
+}
+
+.form-group input:disabled {
+  background: #f1f4f1;
+  color: #8a928b;
+  cursor: not-allowed;
+}
+
+.form-group small {
+  margin-top: 6px;
+  color: #909990;
+  font-size: 11px;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.settings-success {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+
+  border-radius: 10px;
+
+  background: #eaf7ec;
+  border: 1px solid #c8e8cc;
+
+  color: #28702d;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.settings-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.save-settings-btn,
+.cancel-settings-btn {
+  border: none;
+  border-radius: 10px;
+
+  padding: 12px 22px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.save-settings-btn {
+  background: linear-gradient(
+    135deg,
+    #2e7d32,
+    #43a047
+  );
+
+  color: white;
+
+  box-shadow:
+    0 7px 18px rgba(46, 125, 50, 0.20);
+}
+
+.save-settings-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 22px rgba(46, 125, 50, 0.28);
+}
+
+.cancel-settings-btn {
+  background: #f1f4f1;
+  color: #506054;
+}
+
+.cancel-settings-btn:hover {
+  background: #e5ebe6;
+}
+
+/* =========================================
+   ACCOUNT
+========================================= */
+
+.account-card {
+  margin-top: 24px;
+}
+
+.account-options {
+  padding: 5px 28px;
+}
+
+.account-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 22px 0;
+
+  border-bottom: 1px solid #edf1ed;
+}
+
+.account-option:last-child {
+  border-bottom: none;
+}
+
+.account-option div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.account-option strong {
+  color: #263c2b;
+  font-size: 15px;
+}
+
+.account-option span {
+  color: #7d877f;
+  font-size: 13px;
+}
+
+.account-option button {
+  border: none;
+  border-radius: 9px;
+
+  padding: 10px 16px;
+
+  background: #edf6ee;
+  color: #2e7d32;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.account-option button:hover {
+  background: #dceedd;
+  transform: translateX(2px);
+}
+
+/* =========================================
+   DANGER / LOGOUT
+========================================= */
+
+.danger-option button {
+  background: #fff0f0;
+  color: #d63b3b;
+}
+
+.danger-option button:hover {
+  background: #ffe1e1;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-dashboard-btn {
+  border: none;
+  background: transparent;
+
+  color: #3b7042;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  padding: 10px 0;
+
+  transition: 0.2s ease;
+}
+
+.back-dashboard-btn:hover {
+  color: #1f5b27;
+  transform: translateX(-3px);
+}
+
+/* =========================================
+   LOGIN MESSAGE
+========================================= */
+
+.settings-message {
+  width: min(480px, 90%);
+  margin: 80px auto;
+
+  padding: 45px 35px;
+
+  text-align: center;
+
+  background: white;
+
+  border-radius: 22px;
+
+  border: 1px solid #e1e9e2;
+
+  box-shadow:
+    0 15px 40px rgba(30, 60, 35, 0.10);
+}
+
+.settings-message-icon {
+  width: 70px;
+  height: 70px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #edf7ee;
+
+  font-size: 30px;
+}
+
+.settings-message h2 {
+  margin: 0;
+  color: #233d28;
+}
+
+.settings-message p {
+  color: #737d75;
+  line-height: 1.6;
+  margin: 12px 0 25px;
+}
+
+.settings-primary-btn {
+  border: none;
+  border-radius: 10px;
+
+  padding: 13px 28px;
+
+  background: linear-gradient(
+    135deg,
+    #2e7d32,
+    #43a047
+  );
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(46, 125, 50, 0.22);
+
+  transition: 0.2s ease;
+}
+
+.settings-primary-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 30px 15px 50px;
+  }
+
+  .settings-header {
+    align-items: flex-start;
+  }
+
+  .settings-header h1 {
+    font-size: 30px;
+  }
+
+  .profile-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    font-size: 22px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .settings-card-header,
+  .settings-form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .account-options {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .account-option {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-option button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-header {
+    flex-direction: column;
+  }
+
+  .profile-avatar {
+    align-self: flex-start;
+  }
+
+  .settings-actions {
+    flex-direction: column;
+  }
+
+  .save-settings-btn,
+  .cancel-settings-btn {
+    width: 100%;
+  }
+
+  .settings-message {
+    padding: 35px 20px;
+  }
+}
