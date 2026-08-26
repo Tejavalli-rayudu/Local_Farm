@@ -18,6 +18,7 @@ import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import OrderDetails from "./pages/OrderDetails";
 import OrderSuccess from "./pages/OrderSuccess";
+import FarmerProfile from "./pages/FarmerProfile";
 
 // Admin
 import AdminRoute from "./components/AdminRoute";
@@ -27,6 +28,7 @@ import AdminUsers from "./pages/admin/AdminUsers";
 import AdminFarmers from "./pages/admin/AdminFarmers";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminOrderDetails from "./pages/admin/AdminOrderDetails";
+
 
 function App() {
   return (
@@ -108,6 +110,10 @@ function App() {
           path="/order-success"
           element={<OrderSuccess />}
         />
+        <Route
+  path="/farmers/:farmerId"
+  element={<FarmerProfile />}
+/>
 
 
         {/* =========================
@@ -167,6 +173,8 @@ function App() {
             </AdminRoute>
           }
         />
+        
+
 
       </Routes>
     </BrowserRouter>

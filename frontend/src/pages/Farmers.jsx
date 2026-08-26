@@ -13,6 +13,22 @@ import "./Farmers.css";
 
 const API_URL = "http://localhost:3000/api";
 
+/* =====================================================
+   FALLBACK FARMER IMAGES
+===================================================== */
+
+const FARMER_IMAGES = [
+  "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=85",
+];
+
+/* =====================================================
+   FARMERS
+===================================================== */
+
 function Farmers() {
   const navigate = useNavigate();
 
@@ -24,11 +40,19 @@ function Farmers() {
   const [location, setLocation] = useState("All");
   const [sortBy, setSortBy] = useState("name");
 
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("favoriteFarmers") || "[]"
+      );
+    } catch {
+      return [];
+    }
+  });
 
-  // =====================================================
-  // LOAD FARMERS
-  // =====================================================
+  /* =====================================================
+     LOAD FARMERS
+  ===================================================== */
 
   const loadFarmers = useCallback(async () => {
     try {
@@ -43,15 +67,21 @@ function Farmers() {
 
       if (!response.ok) {
         throw new Error(
-          data.message || "Failed to load farmers"
+          data.message ||
+            "Failed to load farmers"
         );
       }
 
       setFarmers(
-        Array.isArray(data) ? data : []
+        Array.isArray(data)
+          ? data
+          : []
       );
     } catch (err) {
-      console.error("Farmers error:", err);
+      console.error(
+        "Farmers error:",
+        err
+      );
 
       setError(
         err.message ||
@@ -62,17 +92,24 @@ function Farmers() {
     }
   }, []);
 
-  // =====================================================
-  // LOAD WHEN PAGE OPENS
-  // =====================================================
-
   useEffect(() => {
     loadFarmers();
   }, [loadFarmers]);
 
-  // =====================================================
-  // GET LOCATIONS
-  // =====================================================
+  /* =====================================================
+     SAVE FAVORITES
+  ===================================================== */
+
+  useEffect(() => {
+    localStorage.setItem(
+      "favoriteFarmers",
+      JSON.stringify(favorites)
+    );
+  }, [favorites]);
+
+  /* =====================================================
+     LOCATIONS
+  ===================================================== */
 
   const locations = useMemo(() => {
     const values = farmers
@@ -90,82 +127,97 @@ function Farmers() {
     ];
   }, [farmers]);
 
-  // =====================================================
-  // FILTER + SORT FARMERS
-  // =====================================================
+  /* =====================================================
+     FILTER + SORT
+  ===================================================== */
 
   const filteredFarmers = useMemo(() => {
-    let result = farmers.filter((farmer) => {
-      const name =
-        farmer.name ||
-        farmer.farmer_name ||
-        "";
+    const searchText =
+      search.toLowerCase().trim();
 
-      const farmerLocation =
-        farmer.location ||
-        farmer.address ||
-        "";
+    const result = farmers.filter(
+      (farmer) => {
+        const name =
+          farmer.name ||
+          farmer.farmer_name ||
+          "";
 
-      const searchText =
-        search.toLowerCase().trim();
+        const farmerLocation =
+          farmer.location ||
+          farmer.address ||
+          "";
 
-      const matchesSearch =
-        name
-          .toLowerCase()
-          .includes(searchText) ||
-        farmerLocation
-          .toLowerCase()
-          .includes(searchText);
+        const description =
+          farmer.description ||
+          "";
 
-      const matchesLocation =
-        location === "All" ||
-        farmerLocation === location;
+        const matchesSearch =
+          !searchText ||
+          name
+            .toLowerCase()
+            .includes(searchText) ||
+          farmerLocation
+            .toLowerCase()
+            .includes(searchText) ||
+          description
+            .toLowerCase()
+            .includes(searchText);
 
-      return (
-        matchesSearch &&
-        matchesLocation
-      );
-    });
+        const matchesLocation =
+          location === "All" ||
+          farmerLocation === location;
 
-    if (sortBy === "name") {
-      result.sort((a, b) =>
-        (
-          a.name ||
-          a.farmer_name ||
-          ""
-        ).localeCompare(
-          b.name ||
-            b.farmer_name ||
-            ""
-        )
-      );
-    }
+        return (
+          matchesSearch &&
+          matchesLocation
+        );
+      }
+    );
 
-    if (sortBy === "rating") {
-      result.sort(
-        (a, b) =>
-          Number(b.rating || 0) -
-          Number(a.rating || 0)
-      );
-    }
+    return [...result].sort(
+      (a, b) => {
+        if (sortBy === "name") {
+          return (
+            (
+              a.name ||
+              a.farmer_name ||
+              ""
+            ).localeCompare(
+              b.name ||
+                b.farmer_name ||
+                ""
+            )
+          );
+        }
 
-    if (sortBy === "experience") {
-      result.sort(
-        (a, b) =>
-          Number(b.experience || 0) -
-          Number(a.experience || 0)
-      );
-    }
+        if (sortBy === "rating") {
+          return (
+            Number(b.rating || 0) -
+            Number(a.rating || 0)
+          );
+        }
 
-    if (sortBy === "products") {
-      result.sort(
-        (a, b) =>
-          Number(b.product_count || 0) -
-          Number(a.product_count || 0)
-      );
-    }
+        if (sortBy === "experience") {
+          return (
+            Number(b.experience || 0) -
+            Number(a.experience || 0)
+          );
+        }
 
-    return result;
+        if (sortBy === "products") {
+          return (
+            Number(
+              b.product_count || 0
+            ) -
+            Number(
+              a.product_count || 0
+            )
+          );
+        }
+
+        return 0;
+      }
+    );
   }, [
     farmers,
     search,
@@ -173,9 +225,9 @@ function Farmers() {
     sortBy,
   ]);
 
-  // =====================================================
-  // FAVORITE FARMER
-  // =====================================================
+  /* =====================================================
+     FAVORITE
+  ===================================================== */
 
   const toggleFavorite = (id) => {
     setFavorites((previous) =>
@@ -187,18 +239,27 @@ function Farmers() {
     );
   };
 
-  // =====================================================
-  // LOADING SCREEN
-  // =====================================================
+  /* =====================================================
+     CLEAR FILTERS
+  ===================================================== */
+
+  const clearFilters = () => {
+    setSearch("");
+    setLocation("All");
+    setSortBy("name");
+  };
+
+  /* =====================================================
+     LOADING
+  ===================================================== */
 
   if (loading) {
     return (
       <div className="farmers-page">
         <div className="farmers-container">
-
           <div className="farmers-message">
 
-            <div className="farmers-spinner"></div>
+            <div className="farmers-spinner" />
 
             <h2>
               Finding Our Farmers...
@@ -210,21 +271,19 @@ function Farmers() {
             </p>
 
           </div>
-
         </div>
       </div>
     );
   }
 
-  // =====================================================
-  // ERROR SCREEN
-  // =====================================================
+  /* =====================================================
+     ERROR
+  ===================================================== */
 
   if (error) {
     return (
       <div className="farmers-page">
         <div className="farmers-container">
-
           <div className="farmers-message">
 
             <div className="farmers-message-icon">
@@ -235,9 +294,7 @@ function Farmers() {
               Unable to Load Farmers
             </h2>
 
-            <p>
-              {error}
-            </p>
+            <p>{error}</p>
 
             <button
               type="button"
@@ -248,22 +305,23 @@ function Farmers() {
             </button>
 
           </div>
-
         </div>
       </div>
     );
   }
 
-  // =====================================================
-  // MAIN PAGE
-  // =====================================================
+  /* =====================================================
+     MAIN PAGE
+  ===================================================== */
 
   return (
     <div className="farmers-page">
 
       <div className="farmers-container">
 
-        {/* ================= HERO ================= */}
+        {/* =================================================
+            ORIGINAL HERO — KEEPING YOUR DESIGN
+        ================================================= */}
 
         <section className="farmers-hero">
 
@@ -343,8 +401,9 @@ function Farmers() {
 
         </section>
 
-
-        {/* ================= SEARCH ================= */}
+        {/* =================================================
+            SEARCH + FILTER
+        ================================================= */}
 
         <section className="farmers-tools">
 
@@ -359,7 +418,9 @@ function Farmers() {
               placeholder="Search farmers or locations..."
               value={search}
               onChange={(event) =>
-                setSearch(event.target.value)
+                setSearch(
+                  event.target.value
+                )
               }
             />
 
@@ -375,9 +436,6 @@ function Farmers() {
             )}
 
           </div>
-
-
-          {/* LOCATION */}
 
           <select
             value={location}
@@ -398,9 +456,6 @@ function Farmers() {
               </option>
             ))}
           </select>
-
-
-          {/* SORT */}
 
           <select
             value={sortBy}
@@ -425,18 +480,17 @@ function Farmers() {
             <option value="products">
               Sort: Products
             </option>
-
           </select>
 
         </section>
 
-
-        {/* ================= RESULTS ================= */}
+        {/* =================================================
+            RESULTS
+        ================================================= */}
 
         <div className="farmers-results">
 
           <div>
-
             <h2>
               Local Farmers
             </h2>
@@ -452,20 +506,16 @@ function Farmers() {
               </strong>{" "}
               farmers
             </p>
-
           </div>
 
-
           {(search ||
-            location !== "All") && (
+            location !== "All" ||
+            sortBy !== "name") && (
 
             <button
               type="button"
               className="clear-filters"
-              onClick={() => {
-                setSearch("");
-                setLocation("All");
-              }}
+              onClick={clearFilters}
             >
               Clear Filters
             </button>
@@ -474,8 +524,9 @@ function Farmers() {
 
         </div>
 
-
-        {/* ================= NO RESULTS ================= */}
+        {/* =================================================
+            NO RESULTS
+        ================================================= */}
 
         {filteredFarmers.length === 0 ? (
 
@@ -490,17 +541,14 @@ function Farmers() {
             </h2>
 
             <p>
-              Try changing your search or
-              location filter.
+              Try changing your search
+              or location filter.
             </p>
 
             <button
               type="button"
               className="farmers-primary-btn"
-              onClick={() => {
-                setSearch("");
-                setLocation("All");
-              }}
+              onClick={clearFilters}
             >
               Show All Farmers
             </button>
@@ -509,12 +557,14 @@ function Farmers() {
 
         ) : (
 
-          /* ================= FARMER GRID ================= */
+          /* =================================================
+             FARMER GRID
+          ================================================= */
 
           <div className="farmers-grid">
 
             {filteredFarmers.map(
-              (farmer) => {
+              (farmer, index) => {
 
                 const farmerId =
                   farmer.id;
@@ -536,13 +586,29 @@ function Farmers() {
 
                 const products =
                   Number(
-                    farmer.product_count || 0
+                    farmer.product_count ||
+                      0
                   );
 
                 const rating =
                   Number(
                     farmer.rating || 4.5
                   );
+
+                /*
+                  Database image first.
+                  Fallback image if database
+                  doesn't contain one.
+                */
+
+                const image =
+                  farmer.image ||
+                  farmer.image_url ||
+                  farmer.photo ||
+                  FARMER_IMAGES[
+                    index %
+                      FARMER_IMAGES.length
+                  ];
 
                 const isFavorite =
                   favorites.includes(
@@ -559,21 +625,18 @@ function Farmers() {
 
                     <div className="farmer-image">
 
-                      {farmer.image ? (
-
-                        <img
-                          src={farmer.image}
-                          alt={name}
-                        />
-
-                      ) : (
-
-                        <div className="farmer-avatar">
-                          👨‍🌾
-                        </div>
-
-                      )}
-
+                      <img
+                        src={image}
+                        alt={`${name} - Farmer`}
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.src =
+                            FARMER_IMAGES[
+                              index %
+                                FARMER_IMAGES.length
+                            ];
+                        }}
+                      />
 
                       {/* FAVORITE */}
 
@@ -596,29 +659,34 @@ function Farmers() {
                           : "♡"}
                       </button>
 
-
                       {/* VERIFIED */}
 
                       <span className="verified-tag">
-                        ✓ Verified
+                        ✓ Verified Farmer
                       </span>
 
                     </div>
-
 
                     {/* CONTENT */}
 
                     <div className="farmer-content">
 
-                      <h2>
-                        {name}
-                      </h2>
+                      <div className="farmer-heading">
+
+                        <h2>
+                          {name}
+                        </h2>
+
+                        <span className="farmer-status">
+                          Active
+                        </span>
+
+                      </div>
 
                       <p className="farmer-location">
                         📍{" "}
                         {farmerLocation}
                       </p>
-
 
                       {/* RATING */}
 
@@ -638,16 +706,12 @@ function Farmers() {
 
                       </div>
 
-
                       {/* DESCRIPTION */}
 
                       <p className="farmer-description">
-
                         {farmer.description ||
                           "Growing fresh and quality farm products with care and sustainable farming practices."}
-
                       </p>
-
 
                       {/* STATS */}
 
@@ -680,7 +744,6 @@ function Farmers() {
                         </div>
 
                       </div>
-
 
                       {/* PROFILE */}
 

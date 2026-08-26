@@ -1,0 +1,1124 @@
+/* =========================================================
+   FARMER PROFILE PAGE
+========================================================= */
+
+.farmer-profile-page {
+  min-height: calc(100vh - 70px);
+
+  padding: 42px 24px 70px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(92, 143, 74, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(183, 148, 76, 0.08),
+      transparent 28%
+    ),
+    #f6f8f4;
+
+  color: #26352a;
+}
+
+.farmer-profile-container {
+  width: min(1200px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.profile-back-btn {
+  border: none;
+
+  background: transparent;
+
+  color: #4f7147;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 8px 0;
+
+  margin-bottom: 24px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.profile-back-btn span {
+  font-size: 20px;
+
+  transition: transform 0.25s ease;
+}
+
+.profile-back-btn:hover {
+  color: #2f542c;
+}
+
+.profile-back-btn:hover span {
+  transform: translateX(-5px);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.profile-hero {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 440px 1fr;
+
+  min-height: 440px;
+
+  overflow: hidden;
+
+  border-radius: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e9de;
+
+  box-shadow:
+    0 18px 50px rgba(42, 67, 39, 0.09);
+
+  margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   FARMER VISUAL
+========================================================= */
+
+.profile-image-wrapper {
+  position: relative;
+
+  min-height: 440px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #dfeedd,
+      #c8dfc2
+    );
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.profile-farmer-avatar {
+  width: 100%;
+  height: 100%;
+
+  min-height: 440px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 155px;
+
+  line-height: 1;
+
+  position: relative;
+
+  z-index: 2;
+
+  animation: farmerFloat 4s ease-in-out infinite;
+}
+
+@keyframes farmerFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.profile-image-glow {
+  position: absolute;
+
+  width: 270px;
+  height: 270px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.34);
+
+  filter: blur(3px);
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   VERIFIED
+========================================================= */
+
+.profile-verified {
+  position: absolute;
+
+  left: 24px;
+  bottom: 24px;
+
+  z-index: 5;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 9px 14px;
+
+  border-radius: 50px;
+
+  background: #315d2c;
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.3px;
+
+  box-shadow:
+    0 8px 20px rgba(36, 74, 31, 0.25);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.profile-main-content {
+  padding: 48px 48px 42px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.profile-title-row {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.profile-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #78916f;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+.profile-title-row h1 {
+  margin: 0;
+
+  color: #263b2b;
+
+  font-size: clamp(34px, 4vw, 52px);
+
+  line-height: 1.05;
+
+  letter-spacing: -1.5px;
+}
+
+.profile-active {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border-radius: 50px;
+
+  background: #edf6eb;
+
+  color: #47723e;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.profile-location {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin: 18px 0 14px;
+
+  color: #718071;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.profile-rating {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 20px;
+}
+
+.rating-star {
+  color: #d89b2b;
+
+  font-size: 22px;
+}
+
+.profile-rating strong {
+  color: #354937;
+
+  font-size: 18px;
+}
+
+.profile-rating span:last-child {
+  color: #829080;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.profile-description {
+  max-width: 650px;
+
+  margin: 0 0 28px;
+
+  color: #687669;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.profile-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  border-top: 1px solid #e6ece3;
+
+  padding-top: 24px;
+}
+
+.profile-stat {
+  padding: 0 20px;
+
+  border-right: 1px solid #e6ece3;
+}
+
+.profile-stat:first-child {
+  padding-left: 0;
+}
+
+.profile-stat:last-child {
+  border-right: none;
+}
+
+.profile-stat span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #879286;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.8px;
+}
+
+.profile-stat strong {
+  color: #30452f;
+
+  font-size: 24px;
+}
+
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.profile-layout {
+  display: grid;
+
+  grid-template-columns: 1.4fr 0.8fr;
+
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.profile-card {
+  padding: 32px;
+
+  border: 1px solid #e1e9de;
+
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 35px rgba(48, 72, 44, 0.06);
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.section-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.section-icon {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #edf5e9;
+
+  font-size: 21px;
+}
+
+.section-heading h2 {
+  margin: 0 0 4px;
+
+  color: #2d422e;
+
+  font-size: 21px;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #899489;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-text {
+  margin: 0 0 26px;
+
+  color: #697669;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HIGHLIGHTS
+========================================================= */
+
+.farmer-highlights {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+.highlight-item {
+  padding: 16px;
+
+  border-radius: 16px;
+
+  background: #f6f9f4;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 11px;
+
+  transition: 0.25s ease;
+}
+
+.highlight-item:hover {
+  transform: translateY(-3px);
+
+  background: #eef5eb;
+}
+
+.highlight-icon {
+  font-size: 21px;
+}
+
+.highlight-item strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #3c513a;
+
+  font-size: 12px;
+}
+
+.highlight-item small {
+  display: block;
+
+  color: #899489;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.details-list {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.details-list > div {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid #edf1eb;
+}
+
+.details-list > div:first-child {
+  padding-top: 0;
+}
+
+.details-list > div:last-child {
+  border-bottom: none;
+
+  padding-bottom: 0;
+}
+
+.details-list span {
+  color: #899489;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.details-list strong {
+  color: #3b4e3b;
+
+  font-size: 12px;
+
+  text-align: right;
+}
+
+.status-text {
+  color: #4c8144 !important;
+}
+
+
+/* =========================================================
+   BOTTOM STATS
+========================================================= */
+
+.profile-bottom {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 16px;
+
+  margin-bottom: 28px;
+}
+
+.bottom-stat {
+  padding: 24px 20px;
+
+  text-align: center;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e9de;
+
+  box-shadow:
+    0 8px 25px rgba(48, 72, 44, 0.05);
+
+  transition: 0.25s ease;
+}
+
+.bottom-stat:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 14px 30px rgba(48, 72, 44, 0.09);
+}
+
+.bottom-stat > span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 21px;
+}
+
+.bottom-stat strong {
+  display: block;
+
+  color: #30482f;
+
+  font-size: 25px;
+
+  margin-bottom: 5px;
+}
+
+.bottom-stat small {
+  color: #8a9589;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.6px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.profile-cta {
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 42px 48px;
+
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #294c28,
+      #3e6837
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 18px 40px rgba(43, 78, 40, 0.18);
+}
+
+.profile-cta::after {
+  content: "";
+
+  position: absolute;
+
+  width: 230px;
+  height: 230px;
+
+  right: -70px;
+  top: -100px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cta-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #b9d5b1;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+.profile-cta h2 {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 0 0 10px;
+
+  font-size: 30px;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+.profile-cta p {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 0;
+
+  max-width: 500px;
+
+  color: #d5e3d1;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.profile-cta button {
+  position: relative;
+
+  z-index: 3;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  border: none;
+
+  padding: 14px 20px;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  color: #31572e;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.profile-cta button span {
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+.profile-cta button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.profile-cta button:hover span {
+  transform: translateX(4px);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.profile-loading {
+  min-height: 70vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.profile-spinner {
+  width: 46px;
+  height: 46px;
+
+  margin-bottom: 22px;
+
+  border: 4px solid #dce8d9;
+
+  border-top-color: #477641;
+
+  border-radius: 50%;
+
+  animation: profileSpin 0.8s linear infinite;
+}
+
+@keyframes profileSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-loading h2 {
+  margin: 0 0 8px;
+
+  color: #30432f;
+
+  font-size: 22px;
+}
+
+.profile-loading p {
+  margin: 0;
+
+  color: #879286;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.profile-error {
+  min-height: 70vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.profile-error-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background: #fff0ec;
+
+  color: #c65342;
+
+  font-size: 25px;
+
+  font-weight: 900;
+}
+
+.profile-error h2 {
+  margin: 0 0 8px;
+
+  color: #344433;
+}
+
+.profile-error p {
+  max-width: 500px;
+
+  margin: 0 0 22px;
+
+  color: #829080;
+
+  font-size: 13px;
+}
+
+.profile-error-actions {
+  display: flex;
+
+  gap: 10px;
+}
+
+.profile-error-actions button {
+  border: none;
+
+  padding: 12px 18px;
+
+  border-radius: 10px;
+
+  background: #315c2e;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.profile-error-actions .retry-btn {
+  background: #e9f1e6;
+
+  color: #42663d;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+  .profile-hero {
+    grid-template-columns: 350px 1fr;
+  }
+
+  .profile-main-content {
+    padding: 35px;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .farmer-highlights {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .farmer-profile-page {
+    padding: 25px 15px 50px;
+  }
+
+  .profile-hero {
+    grid-template-columns: 1fr;
+
+    border-radius: 22px;
+  }
+
+  .profile-image-wrapper {
+    min-height: 330px;
+  }
+
+  .profile-farmer-avatar {
+    min-height: 330px;
+
+    font-size: 120px;
+  }
+
+  .profile-main-content {
+    padding: 28px 22px;
+  }
+
+  .profile-title-row {
+    flex-direction: column;
+  }
+
+  .profile-title-row h1 {
+    font-size: 34px;
+  }
+
+  .profile-stats {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+  .profile-stat {
+    padding: 0 10px;
+  }
+
+  .profile-stat strong {
+    font-size: 19px;
+  }
+
+  .profile-card {
+    padding: 24px 20px;
+  }
+
+  .farmer-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-bottom {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .profile-cta {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 32px 25px;
+  }
+
+  .profile-cta h2 {
+    font-size: 26px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+  .profile-stats {
+    gap: 5px;
+  }
+
+  .profile-stat {
+    padding: 0 7px;
+  }
+
+  .profile-stat span {
+    font-size: 9px;
+  }
+
+  .profile-stat strong {
+    font-size: 17px;
+  }
+
+  .profile-bottom {
+    gap: 10px;
+  }
+
+  .bottom-stat {
+    padding: 18px 10px;
+  }
+
+  .bottom-stat strong {
+    font-size: 21px;
+  }
+
+  .profile-error-actions {
+    flex-direction: column;
+  }
+
+}
