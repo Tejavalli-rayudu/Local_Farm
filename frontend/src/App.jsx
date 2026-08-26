@@ -28,6 +28,7 @@ import AdminUsers from "./pages/admin/AdminUsers";
 import AdminFarmers from "./pages/admin/AdminFarmers";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminOrderDetails from "./pages/admin/AdminOrderDetails";
+import AdminFarmerProducts from "./pages/admin/AdminFarmerProducts";
 
 
 function App() {
@@ -173,6 +174,10 @@ function App() {
             </AdminRoute>
           }
         />
+        <Route
+  path="/admin/farmers/:id/products"
+  element={<AdminFarmerProducts />}
+/>
         
 
 

@@ -11,9 +11,13 @@ const {
 const router = express.Router();
 
 router.get("/", getFarmers);
+
 router.get("/:id", getFarmerById);
+
 router.post("/", createFarmer);
+
 router.put("/:id", updateFarmer);
+
 router.delete("/:id", deleteFarmer);
 
 module.exports = router;

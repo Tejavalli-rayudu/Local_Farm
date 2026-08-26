@@ -25,28 +25,33 @@ router.get("/dashboard", async (req, res) => {
       "SELECT COALESCE(SUM(quantity), 0) AS total FROM products"
     );
 
-    const [recentUsers] = await pool.query(
-      `SELECT id, name, email, role, created_at
-       FROM users
-       ORDER BY created_at DESC
-       LIMIT 5`
-    );
+    const [recentUsers] = await pool.query(`
+      SELECT
+        id,
+        name,
+        email,
+        role,
+        created_at
+      FROM users
+      ORDER BY created_at DESC
+      LIMIT 5
+    `);
 
-    const [recentProducts] = await pool.query(
-      `SELECT
-         p.id,
-         p.name,
-         p.price,
-         p.category,
-         p.quantity,
-         p.farmer_id,
-         f.name AS farmer_name
-       FROM products p
-       LEFT JOIN farmers f
-         ON p.farmer_id = f.id
-       ORDER BY p.created_at DESC
-       LIMIT 5`
-    );
+    const [recentProducts] = await pool.query(`
+      SELECT
+        p.id,
+        p.name,
+        p.price,
+        p.category,
+        p.quantity,
+        p.farmer_id,
+        f.name AS farmer_name
+      FROM products p
+      LEFT JOIN farmers f
+        ON p.farmer_id = f.id
+      ORDER BY p.created_at DESC
+      LIMIT 5
+    `);
 
     res.json({
       totalUsers: users.total,
@@ -99,10 +104,9 @@ router.get("/products", async (req, res) => {
   }
 });
 
-/* =========================
-   ALL FARMERS
-========================= */
-
+// =========================
+// ALL FARMERS
+// =========================
 router.get("/farmers", async (req, res) => {
   try {
     const [farmers] = await pool.query(`
@@ -113,6 +117,7 @@ router.get("/farmers", async (req, res) => {
         email,
         location,
         description,
+        image,
         created_at
       FROM farmers
       ORDER BY created_at DESC
@@ -135,7 +140,19 @@ router.get("/farmers", async (req, res) => {
 router.get("/farmers/:id", async (req, res) => {
   try {
     const [farmers] = await pool.query(
-      "SELECT * FROM farmers WHERE id = ?",
+      `
+      SELECT
+        id,
+        name,
+        phone,
+        email,
+        location,
+        description,
+        image,
+        created_at
+      FROM farmers
+      WHERE id = ?
+      `,
       [req.params.id]
     );
 
@@ -155,10 +172,9 @@ router.get("/farmers/:id", async (req, res) => {
   }
 });
 
-/* =========================
-   ADD FARMER
-========================= */
-
+// =========================
+// ADD FARMER
+// =========================
 router.post("/farmers", async (req, res) => {
   try {
     const {
@@ -167,9 +183,10 @@ router.post("/farmers", async (req, res) => {
       email,
       location,
       description,
+      image,
     } = req.body;
 
-    if (!name) {
+    if (!name || !name.trim()) {
       return res.status(400).json({
         message: "Farmer name is required",
       });
@@ -177,14 +194,15 @@ router.post("/farmers", async (req, res) => {
 
     const [result] = await pool.query(
       `INSERT INTO farmers
-       (name, phone, email, location, description)
-       VALUES (?, ?, ?, ?, ?)`,
+       (name, phone, email, location, description, image)
+       VALUES (?, ?, ?, ?, ?, ?)`,
       [
-        name,
+        name.trim(),
         phone || null,
         email || null,
         location || null,
         description || null,
+        image || null,
       ]
     );
 
@@ -205,11 +223,9 @@ router.post("/farmers", async (req, res) => {
     });
   }
 });
-
-/* =========================
-   UPDATE FARMER
-========================= */
-
+// =========================
+// UPDATE FARMER
+// =========================
 router.put("/farmers/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -220,9 +236,10 @@ router.put("/farmers/:id", async (req, res) => {
       email,
       location,
       description,
+      image,
     } = req.body;
 
-    if (!name) {
+    if (!name || !name.trim()) {
       return res.status(400).json({
         message: "Farmer name is required",
       });
@@ -235,14 +252,16 @@ router.put("/farmers/:id", async (req, res) => {
          phone = ?,
          email = ?,
          location = ?,
-         description = ?
+         description = ?,
+         image = ?
        WHERE id = ?`,
       [
-        name,
+        name.trim(),
         phone || null,
         email || null,
         location || null,
         description || null,
+        image || null,
         id,
       ]
     );
@@ -270,7 +289,6 @@ router.put("/farmers/:id", async (req, res) => {
     });
   }
 });
-
 /* =========================
    DELETE FARMER
 ========================= */
@@ -309,19 +327,21 @@ router.delete("/farmers/:id", async (req, res) => {
 router.get("/farmers/:id/products", async (req, res) => {
   try {
     const [products] = await pool.query(
-      `SELECT
-         id,
-         name,
-         description,
-         price,
-         quantity,
-         category,
-         image,
-         farmer_id,
-         created_at
-       FROM products
-       WHERE farmer_id = ?
-       ORDER BY created_at DESC`,
+      `
+      SELECT
+        id,
+        name,
+        description,
+        price,
+        quantity,
+        category,
+        image,
+        farmer_id,
+        created_at
+      FROM products
+      WHERE farmer_id = ?
+      ORDER BY created_at DESC
+      `,
       [req.params.id]
     );
 
@@ -384,34 +404,23 @@ router.get("/orders/:id", async (req, res) => {
         o.status,
         o.delivery_address,
         o.created_at,
-
         u.name AS customer_name,
         u.email AS customer_email,
-
         oi.product_id,
         oi.quantity,
         oi.price,
-
         p.name AS product_name,
-
         f.name AS farmer_name
-
       FROM orders o
-
       LEFT JOIN users u
         ON o.customer_id = u.id
-
       LEFT JOIN order_items oi
         ON o.id = oi.order_id
-
       LEFT JOIN products p
         ON oi.product_id = p.id
-
       LEFT JOIN farmers f
         ON p.farmer_id = f.id
-
       WHERE o.id = ?
-
       ORDER BY oi.product_id
       `,
       [id]
@@ -424,7 +433,6 @@ router.get("/orders/:id", async (req, res) => {
     }
 
     res.json(items);
-
   } catch (error) {
     console.error("Get order details error:", error);
 
@@ -449,9 +457,11 @@ router.put("/orders/:id/status", async (req, res) => {
     }
 
     const [result] = await pool.query(
-      `UPDATE orders
-       SET status = ?
-       WHERE id = ?`,
+      `
+      UPDATE orders
+      SET status = ?
+      WHERE id = ?
+      `,
       [status, req.params.id]
     );
 

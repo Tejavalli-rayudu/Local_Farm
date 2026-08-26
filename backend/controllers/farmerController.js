@@ -1,5 +1,9 @@
 const pool = require("../config/db");
 
+// =====================================================
+// GET ALL FARMERS
+// GET /api/admin/farmers
+// =====================================================
 const getFarmers = async (req, res) => {
   try {
     const [farmers] = await pool.query(`
@@ -10,6 +14,7 @@ const getFarmers = async (req, res) => {
         f.email,
         f.location,
         f.description,
+        f.image,
         f.created_at,
         COUNT(p.id) AS product_count
       FROM farmers f
@@ -22,6 +27,7 @@ const getFarmers = async (req, res) => {
         f.email,
         f.location,
         f.description,
+        f.image,
         f.created_at
       ORDER BY f.id DESC
     `);
@@ -36,12 +42,28 @@ const getFarmers = async (req, res) => {
   }
 };
 
+// =====================================================
+// GET FARMER BY ID
+// GET /api/admin/farmers/:id
+// =====================================================
 const getFarmerById = async (req, res) => {
   try {
     const { id } = req.params;
 
     const [farmers] = await pool.query(
-      "SELECT * FROM farmers WHERE id = ?",
+      `
+      SELECT
+        id,
+        name,
+        phone,
+        email,
+        location,
+        description,
+        image,
+        created_at
+      FROM farmers
+      WHERE id = ?
+      `,
       [id]
     );
 
@@ -61,6 +83,10 @@ const getFarmerById = async (req, res) => {
   }
 };
 
+// =====================================================
+// CREATE FARMER
+// POST /api/admin/farmers
+// =====================================================
 const createFarmer = async (req, res) => {
   try {
     const {
@@ -69,6 +95,7 @@ const createFarmer = async (req, res) => {
       email,
       location,
       description,
+      image,
     } = req.body;
 
     if (!name || !name.trim()) {
@@ -78,21 +105,49 @@ const createFarmer = async (req, res) => {
     }
 
     const [result] = await pool.query(
-      `INSERT INTO farmers
-       (name, phone, email, location, description)
-       VALUES (?, ?, ?, ?, ?)`,
+      `
+      INSERT INTO farmers
+      (
+        name,
+        phone,
+        email,
+        location,
+        description,
+        image
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+      `,
       [
         name.trim(),
         phone || null,
         email || null,
         location || null,
         description || null,
+        image || null,
       ]
+    );
+
+    // Get the newly created farmer
+    const [farmers] = await pool.query(
+      `
+      SELECT
+        id,
+        name,
+        phone,
+        email,
+        location,
+        description,
+        image,
+        created_at
+      FROM farmers
+      WHERE id = ?
+      `,
+      [result.insertId]
     );
 
     res.status(201).json({
       message: "Farmer added successfully",
-      farmerId: result.insertId,
+      farmer: farmers[0],
     });
   } catch (error) {
     console.error("Create farmer error:", error);
@@ -103,6 +158,10 @@ const createFarmer = async (req, res) => {
   }
 };
 
+// =====================================================
+// UPDATE FARMER
+// PUT /api/admin/farmers/:id
+// =====================================================
 const updateFarmer = async (req, res) => {
   try {
     const { id } = req.params;
@@ -113,6 +172,7 @@ const updateFarmer = async (req, res) => {
       email,
       location,
       description,
+      image,
     } = req.body;
 
     if (!name || !name.trim()) {
@@ -122,19 +182,24 @@ const updateFarmer = async (req, res) => {
     }
 
     const [result] = await pool.query(
-      `UPDATE farmers
-       SET name = ?,
-           phone = ?,
-           email = ?,
-           location = ?,
-           description = ?
-       WHERE id = ?`,
+      `
+      UPDATE farmers
+      SET
+        name = ?,
+        phone = ?,
+        email = ?,
+        location = ?,
+        description = ?,
+        image = ?
+      WHERE id = ?
+      `,
       [
         name.trim(),
         phone || null,
         email || null,
         location || null,
         description || null,
+        image || null,
         id,
       ]
     );
@@ -145,8 +210,27 @@ const updateFarmer = async (req, res) => {
       });
     }
 
+    // Get updated farmer
+    const [farmers] = await pool.query(
+      `
+      SELECT
+        id,
+        name,
+        phone,
+        email,
+        location,
+        description,
+        image,
+        created_at
+      FROM farmers
+      WHERE id = ?
+      `,
+      [id]
+    );
+
     res.json({
       message: "Farmer updated successfully",
+      farmer: farmers[0],
     });
   } catch (error) {
     console.error("Update farmer error:", error);
@@ -157,6 +241,10 @@ const updateFarmer = async (req, res) => {
   }
 };
 
+// =====================================================
+// DELETE FARMER
+// DELETE /api/admin/farmers/:id
+// =====================================================
 const deleteFarmer = async (req, res) => {
   try {
     const { id } = req.params;

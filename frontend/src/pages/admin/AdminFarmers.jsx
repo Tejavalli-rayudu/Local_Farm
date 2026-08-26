@@ -1,35 +1,39 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Admin.css";
+import "./AdminFarmers.css";
 
 const API_URL = "http://localhost:3000/api";
-
-const emptyForm = {
-  name: "",
-  phone: "",
-  email: "",
-  location: "",
-  description: "",
-};
 
 function AdminFarmers() {
   const navigate = useNavigate();
 
   const [farmers, setFarmers] = useState([]);
-  const [form, setForm] = useState(emptyForm);
-  const [editingId, setEditingId] = useState(null);
-  const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [showModal, setShowModal] = useState(false);
+  const [editingFarmer, setEditingFarmer] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    location: "",
+    description: "",
+    image: "",
+  });
+
+  // =====================================================
+  // LOAD FARMERS
+  // =====================================================
 
   useEffect(() => {
-    let active = true;
+    let cancelled = false;
 
-    const loadFarmers = async () => {
+    const fetchFarmers = async () => {
       try {
-        const response = await fetch(
-          `${API_URL}/admin/farmers`
-        );
-
+        const response = await fetch(`${API_URL}/admin/farmers`);
         const data = await response.json();
 
         if (!response.ok) {
@@ -38,79 +42,151 @@ function AdminFarmers() {
           );
         }
 
-        if (active) {
-          setFarmers(data);
+        if (!cancelled) {
+          setFarmers(Array.isArray(data) ? data : []);
+          setLoading(false);
         }
-      } catch (error) {
-        console.error("Farmers error:", error);
-        alert(error.message);
-      } finally {
-        if (active) {
+      } catch (err) {
+        console.error("Load farmers error:", err);
+
+        if (!cancelled) {
+          setError(
+            err.message || "Failed to load farmers"
+          );
           setLoading(false);
         }
       }
     };
 
-    loadFarmers();
+    fetchFarmers();
 
     return () => {
-      active = false;
+      cancelled = true;
     };
   }, []);
+
+  // =====================================================
+  // FORM INPUT
+  // =====================================================
 
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setForm((previous) => ({
+    setFormData((previous) => ({
       ...previous,
       [name]: value,
     }));
   };
 
-  const openAdd = () => {
-    setEditingId(null);
-    setForm(emptyForm);
-    setShowForm(true);
-  };
+  // =====================================================
+  // OPEN ADD FARMER
+  // =====================================================
 
-  const openEdit = (farmer) => {
-    setEditingId(farmer.id);
+  const handleAdd = () => {
+    setEditingFarmer(null);
 
-    setForm({
-      name: farmer.name || "",
-      phone: farmer.phone || "",
-      email: farmer.email || "",
-      location: farmer.location || "",
-      description: farmer.description || "",
+    setFormData({
+      name: "",
+      phone: "",
+      email: "",
+      location: "",
+      description: "",
+      image: "",
     });
 
-    setShowForm(true);
+    setShowModal(true);
   };
 
-  const closeForm = () => {
-    setShowForm(false);
-    setEditingId(null);
-    setForm(emptyForm);
+  // =====================================================
+  // OPEN EDIT FARMER
+  // =====================================================
+
+  const handleEdit = async (id) => {
+    try {
+      const response = await fetch(
+        `${API_URL}/admin/farmers/${id}`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Failed to load farmer"
+        );
+      }
+
+      setEditingFarmer(data);
+
+      setFormData({
+        name: data.name || "",
+        phone: data.phone || "",
+        email: data.email || "",
+        location: data.location || "",
+        description: data.description || "",
+        image: data.image || "",
+      });
+
+      setShowModal(true);
+    } catch (err) {
+      console.error("Edit farmer error:", err);
+      alert(err.message || "Failed to load farmer");
+    }
   };
+
+  // =====================================================
+  // CLOSE MODAL
+  // =====================================================
+
+  const handleClose = () => {
+    if (saving) return;
+
+    setShowModal(false);
+    setEditingFarmer(null);
+
+    setFormData({
+      name: "",
+      phone: "",
+      email: "",
+      location: "",
+      description: "",
+      image: "",
+    });
+  };
+
+  // =====================================================
+  // SAVE FARMER
+  // =====================================================
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    try {
-      const token = localStorage.getItem("token");
-      const isEditing = editingId !== null;
+    if (!formData.name.trim()) {
+      alert("Farmer name is required");
+      return;
+    }
 
-      const url = isEditing
-        ? `${API_URL}/admin/farmers/${editingId}`
+    try {
+      setSaving(true);
+
+      const url = editingFarmer
+        ? `${API_URL}/admin/farmers/${editingFarmer.id}`
         : `${API_URL}/admin/farmers`;
 
+      const method = editingFarmer ? "PUT" : "POST";
+
       const response = await fetch(url, {
-        method: isEditing ? "PUT" : "POST",
+        method,
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          location: formData.location.trim(),
+          description: formData.description.trim(),
+          image: formData.image.trim(),
+        }),
       });
 
       const data = await response.json();
@@ -121,51 +197,58 @@ function AdminFarmers() {
         );
       }
 
-      if (isEditing) {
+      if (editingFarmer) {
         setFarmers((previous) =>
           previous.map((farmer) =>
-            farmer.id === editingId
+            farmer.id === editingFarmer.id
               ? data.farmer
               : farmer
           )
         );
-
-        alert("Farmer updated successfully!");
       } else {
         setFarmers((previous) => [
           data.farmer,
           ...previous,
         ]);
-
-        alert("Farmer added successfully!");
       }
 
-      closeForm();
-    } catch (error) {
-      console.error("Save farmer error:", error);
-      alert(error.message);
+      handleClose();
+
+      alert(
+        editingFarmer
+          ? "Farmer updated successfully"
+          : "Farmer added successfully"
+      );
+    } catch (err) {
+      console.error("Save farmer error:", err);
+      alert(err.message || "Failed to save farmer");
+    } finally {
+      setSaving(false);
     }
   };
 
+  // =====================================================
+  // DELETE FARMER
+  // =====================================================
+
   const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this farmer?"
+    const farmer = farmers.find(
+      (item) => item.id === id
     );
 
-    if (!confirmed) {
-      return;
-    }
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${
+        farmer?.name || "this farmer"
+      }?`
+    );
+
+    if (!confirmed) return;
 
     try {
-      const token = localStorage.getItem("token");
-
       const response = await fetch(
         `${API_URL}/admin/farmers/${id}`,
         {
           method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
         }
       );
 
@@ -178,167 +261,283 @@ function AdminFarmers() {
       }
 
       setFarmers((previous) =>
-        previous.filter((farmer) => farmer.id !== id)
+        previous.filter((item) => item.id !== id)
       );
 
-      alert("Farmer deleted successfully!");
-    } catch (error) {
-      console.error("Delete farmer error:", error);
-      alert(error.message);
+      alert("Farmer deleted successfully");
+    } catch (err) {
+      console.error("Delete farmer error:", err);
+      alert(
+        err.message || "Failed to delete farmer"
+      );
     }
   };
 
-  const viewProducts = (id) => {
+  // =====================================================
+  // VIEW FARMER PRODUCTS
+  // =====================================================
+
+  const handleProducts = (id) => {
     navigate(`/admin/farmers/${id}/products`);
   };
 
+  // =====================================================
+  // LOADING
+  // =====================================================
+
   if (loading) {
     return (
-      <div className="admin-farmers">
-        <div className="farmers-message">
-          Loading farmers...
+      <div className="admin-farmers-page">
+        <div className="admin-farmers-loading">
+          <div className="admin-spinner"></div>
+          <h2>Loading Farmers...</h2>
+          <p>
+            Please wait while we load the farmer
+            information.
+          </p>
         </div>
       </div>
     );
   }
 
+  // =====================================================
+  // ERROR
+  // =====================================================
+
+  if (error) {
+    return (
+      <div className="admin-farmers-page">
+        <div className="admin-farmers-error">
+          <div className="error-icon">⚠️</div>
+
+          <h2>Unable to Load Farmers</h2>
+
+          <p>{error}</p>
+
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // =====================================================
+  // MAIN
+  // =====================================================
+
   return (
-    <div className="admin-farmers">
+    <div className="admin-farmers-page">
+      <div className="admin-farmers-container">
 
-      {/* HEADER */}
+        {/* HEADER */}
 
-      <div className="farmers-header">
-        <div>
-          <h1>Manage Farmers 👨‍🌾</h1>
+        <div className="admin-farmers-header">
+          <div>
+            <span className="admin-page-label">
+              🌱 LOCALFARM ADMIN
+            </span>
 
-          <p>
-            View farmers and manage their marketplace
-            products.
-          </p>
+            <h1>Manage Farmers 👨‍🌾</h1>
+
+            <p>
+              View farmers and manage their
+              marketplace products.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="add-farmer-btn"
+            onClick={handleAdd}
+          >
+            + Add Farmer
+          </button>
         </div>
 
-        <button
-          className="add-farmer-btn"
-          onClick={openAdd}
-        >
-          + Add Farmer
-        </button>
-      </div>
+        {/* SUMMARY */}
 
-      {/* COUNT */}
-
-      <div className="farmer-count">
-        {farmers.length} Farmers
-      </div>
-
-      {/* FARMERS TABLE */}
-
-      <div className="farmers-card">
-        {farmers.length === 0 ? (
-          <div className="empty-farmers">
-            No farmers found.
+        <div className="farmer-summary">
+          <div className="summary-icon">
+            👨‍🌾
           </div>
-        ) : (
-          <div className="farmers-table-wrapper">
-            <table className="farmers-table">
 
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Farmer</th>
-                  <th>Phone</th>
-                  <th>Email</th>
-                  <th>Location</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
+          <div>
+            <strong>{farmers.length}</strong>
+            <span>Farmers</span>
+          </div>
+        </div>
 
-              <tbody>
-                {farmers.map((farmer) => (
-                  <tr key={farmer.id}>
+        {/* TABLE */}
 
-                    <td>
-                      #{farmer.id}
-                    </td>
+        <div className="farmers-table-card">
+          {farmers.length === 0 ? (
+            <div className="empty-farmers">
+              <div>👨‍🌾</div>
 
-                    <td>
-                      <div className="farmer-name">
-                        <span className="farmer-avatar">
-                          👨‍🌾
-                        </span>
+              <h2>No Farmers Found</h2>
 
-                        <strong>
-                          {farmer.name}
-                        </strong>
-                      </div>
-                    </td>
+              <p>
+                Add your first farmer to the
+                marketplace.
+              </p>
 
-                    <td>
-                      {farmer.phone || "-"}
-                    </td>
-
-                    <td>
-                      {farmer.email || "-"}
-                    </td>
-
-                    <td>
-                      {farmer.location || "-"}
-                    </td>
-
-                    <td>
-                      <div className="farmer-actions">
-
-                        <button
-                          className="view-products-btn"
-                          onClick={() =>
-                            viewProducts(farmer.id)
-                          }
-                        >
-                          Products
-                        </button>
-
-                        <button
-                          className="edit-farmer-btn"
-                          onClick={() =>
-                            openEdit(farmer)
-                          }
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="delete-farmer-btn"
-                          onClick={() =>
-                            handleDelete(farmer.id)
-                          }
-                        >
-                          Delete
-                        </button>
-
-                      </div>
-                    </td>
-
+              <button
+                type="button"
+                onClick={handleAdd}
+              >
+                + Add Farmer
+              </button>
+            </div>
+          ) : (
+            <div className="table-wrapper">
+              <table className="farmers-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Farmer</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Location</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
+                </thead>
 
-            </table>
-          </div>
-        )}
+                <tbody>
+                  {farmers.map((farmer) => (
+                    <tr key={farmer.id}>
+
+                      {/* ID */}
+
+                      <td>
+                        <span className="farmer-id">
+                          #{farmer.id}
+                        </span>
+                      </td>
+
+                      {/* FARMER */}
+
+                      <td>
+                        <div className="farmer-name-cell">
+
+                          {farmer.image ? (
+                            <img
+                              src={farmer.image}
+                              alt={farmer.name}
+                              className="farmer-table-image"
+                              onError={(event) => {
+                                event.currentTarget.style.display =
+                                  "none";
+                              }}
+                            />
+                          ) : (
+                            <div className="farmer-avatar">
+                              👨‍🌾
+                            </div>
+                          )}
+
+                          <strong>
+                            {farmer.name}
+                          </strong>
+                        </div>
+                      </td>
+
+                      {/* PHONE */}
+
+                      <td>
+                        {farmer.phone || "—"}
+                      </td>
+
+                      {/* EMAIL */}
+
+                      <td>
+                        {farmer.email || "—"}
+                      </td>
+
+                      {/* LOCATION */}
+
+                      <td>
+                        <span className="location-text">
+                          📍{" "}
+                          {farmer.location || "—"}
+                        </span>
+                      </td>
+
+                      {/* ACTIONS */}
+
+                      <td>
+                        <div className="farmer-actions">
+
+                          <button
+                            type="button"
+                            className="products-btn"
+                            onClick={() =>
+                              handleProducts(
+                                farmer.id
+                              )
+                            }
+                          >
+                            Products
+                          </button>
+
+                          <button
+                            type="button"
+                            className="edit-btn"
+                            onClick={() =>
+                              handleEdit(
+                                farmer.id
+                              )
+                            }
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            className="delete-btn"
+                            onClick={() =>
+                              handleDelete(
+                                farmer.id
+                              )
+                            }
+                          >
+                            Delete
+                          </button>
+
+                        </div>
+                      </td>
+
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
       </div>
 
-      {/* ADD / EDIT MODAL */}
+      {/* =================================================
+          ADD / EDIT MODAL
+      ================================================= */}
 
-      {showForm && (
-        <div className="farmer-overlay">
-
+      {showModal && (
+        <div className="farmer-modal-overlay">
           <div className="farmer-modal">
 
-            <div className="farmer-modal-header">
+            {/* MODAL HEADER */}
 
+            <div className="farmer-modal-header">
               <div>
+                <span className="modal-label">
+                  👨‍🌾 FARMER DETAILS
+                </span>
+
                 <h2>
-                  {editingId
+                  {editingFarmer
                     ? "Edit Farmer"
                     : "Add Farmer"}
                 </h2>
@@ -349,87 +548,146 @@ function AdminFarmers() {
               </div>
 
               <button
-                className="close-farmer-btn"
-                onClick={closeForm}
                 type="button"
+                className="modal-close-btn"
+                onClick={handleClose}
+                disabled={saving}
               >
                 ×
               </button>
-
             </div>
 
-            <form onSubmit={handleSubmit}>
+            {/* FORM */}
+
+            <form
+              className="farmer-form"
+              onSubmit={handleSubmit}
+            >
 
               {/* NAME */}
 
-              <label>
-                Farmer Name
+              <div className="form-group">
+                <label htmlFor="name">
+                  Farmer Name *
+                </label>
 
                 <input
-                  type="text"
+                  id="name"
                   name="name"
-                  value={form.name}
+                  type="text"
+                  placeholder="Enter farmer name"
+                  value={formData.name}
                   onChange={handleChange}
-                  placeholder="Ravi Kumar"
                   required
                 />
-              </label>
+              </div>
 
               {/* PHONE */}
 
-              <label>
-                Phone
+              <div className="form-group">
+                <label htmlFor="phone">
+                  Phone Number
+                </label>
 
                 <input
-                  type="text"
+                  id="phone"
                   name="phone"
-                  value={form.phone}
+                  type="text"
+                  placeholder="Enter phone number"
+                  value={formData.phone}
                   onChange={handleChange}
-                  placeholder="9876543210"
                 />
-              </label>
+              </div>
 
               {/* EMAIL */}
 
-              <label>
-                Email
+              <div className="form-group">
+                <label htmlFor="email">
+                  Email
+                </label>
 
                 <input
-                  type="email"
+                  id="email"
                   name="email"
-                  value={form.email}
+                  type="email"
+                  placeholder="Enter email address"
+                  value={formData.email}
                   onChange={handleChange}
-                  placeholder="farmer@gmail.com"
                 />
-              </label>
+              </div>
 
               {/* LOCATION */}
 
-              <label>
-                Location
+              <div className="form-group">
+                <label htmlFor="location">
+                  Location
+                </label>
 
                 <input
-                  type="text"
+                  id="location"
                   name="location"
-                  value={form.location}
+                  type="text"
+                  placeholder="Example: Guntur, Andhra Pradesh"
+                  value={formData.location}
                   onChange={handleChange}
-                  placeholder="Village / City"
                 />
-              </label>
+              </div>
+
+              {/* IMAGE URL */}
+
+              <div className="form-group">
+                <label htmlFor="image">
+                  Image URL
+                </label>
+
+                <input
+                  id="image"
+                  name="image"
+                  type="url"
+                  placeholder="https://example.com/farmer.jpg"
+                  value={formData.image}
+                  onChange={handleChange}
+                />
+
+                <small className="field-help">
+                  Paste a direct URL of the farmer or
+                  farm image.
+                </small>
+              </div>
+
+              {/* IMAGE PREVIEW */}
+
+              {formData.image && (
+                <div className="image-preview-box">
+                  <span>Image Preview</span>
+
+                  <img
+                    src={formData.image}
+                    alt="Farmer preview"
+                    onError={(event) => {
+                      event.currentTarget.style.display =
+                        "none";
+                    }}
+                  />
+                </div>
+              )}
 
               {/* DESCRIPTION */}
 
-              <label>
-                Description
+              <div className="form-group">
+                <label htmlFor="description">
+                  Description
+                </label>
 
                 <textarea
+                  id="description"
                   name="description"
-                  value={form.description}
+                  rows="4"
+                  placeholder="Enter farmer description"
+                  value={formData.description}
                   onChange={handleChange}
-                  placeholder="About the farmer"
-                  rows="3"
                 />
-              </label>
+              </div>
 
               {/* BUTTONS */}
 
@@ -437,8 +695,9 @@ function AdminFarmers() {
 
                 <button
                   type="button"
-                  className="cancel-farmer-btn"
-                  onClick={closeForm}
+                  className="cancel-btn"
+                  onClick={handleClose}
+                  disabled={saving}
                 >
                   Cancel
                 </button>
@@ -446,8 +705,11 @@ function AdminFarmers() {
                 <button
                   type="submit"
                   className="save-farmer-btn"
+                  disabled={saving}
                 >
-                  {editingId
+                  {saving
+                    ? "Saving..."
+                    : editingFarmer
                     ? "Save Changes"
                     : "Add Farmer"}
                 </button>
@@ -455,12 +717,9 @@ function AdminFarmers() {
               </div>
 
             </form>
-
           </div>
-
         </div>
       )}
-
     </div>
   );
 }
